@@ -1,0 +1,33 @@
+.login-bg {
+    background: url('../assets/images/body-bg.svg') no-repeat left center #F5F9FF;
+    width: 100%;
+    background-size: contain;
+    height: 100vh; /* Ensure the height covers the view */
+  }
+  .modal-dialog {
+    max-width: var(--bs-modal-width);
+    margin-right: auto;
+    margin-left: auto;
+    border: 6px solid #000;
+}
+.navbar .navbar-nav .topbar-user .profile-pic {
+  padding: 0 17px;
+}
+a.citizendashboard {
+  display: inline-block;           
+  max-width: calc(100% - 50px);    
+  margin-right: 30px;
+  padding: 16px 1px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  white-space: nowrap;
+
+
+}
+
+

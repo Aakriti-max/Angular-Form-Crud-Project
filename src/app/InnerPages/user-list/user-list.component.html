@@ -1,0 +1,379 @@
+<div class="container">
+  <div class="page-inner">
+    <div class="page-header">
+      <h3 class="fw-bold mb-3">User List</h3>
+    </div>
+    <div class="table-responsive">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="d-flex align-items-center">
+              <h4 class="card-title">All Users</h4>
+              <!-- Button to trigger modal for adding new user -->
+              <button
+                class="btn btn-primary btn-round ms-auto"
+                data-bs-toggle="modal"
+                data-bs-target="#addRowModal"
+              >
+                <i class="fa fa-plus"></i>
+                Add New User
+              </button>
+            </div>
+          </div>
+          <!-- Loader -->
+        <div *ngIf="isLoading" class="loader">
+          <!--<img src="https://i.gifer.com/YCZH.gif" alt="Loading..." />-->
+        </div>
+        <!-- Users Table -->
+         <!-- Search and Refresh -->
+<div class="row mb-3 px-3">
+  <div class="col-md-6">
+    <input
+      type="text"
+      class="form-control"
+      placeholder=" Search by name..."
+      [(ngModel)]="searchTerm"
+    />
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-outline-secondary w-100" (click)="refreshUserList()">
+      Refresh
+    </button>
+  </div>
+</div>
+
+<div class="card-body">
+  <div class="table-responsive">
+    <table
+      *ngIf="!isLoading"
+      id="add-row"
+      class="display table table-striped table-hover"
+    >
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role </th>
+          <th>Area</th>
+          <th>Contact No.</th>
+                <th style="width: 10%">Action</th>
+         
+        </tr>
+      </thead>
+      <tbody>
+    <tr *ngFor="let user of filteredUsers">
+
+          <td>{{ user.firstname }} {{ user.lastname }}</td>
+          <td>{{ user.roles }}</td>
+          <td>{{user.labels}}</td>
+          <td>{{ user.mobile }}</td>    
+          <td>
+                      <div class="form-button-action">
+                        <button
+                        class="btn btn-link btn-primary btn-lg"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editRowModal"
+                        (click)="openEditUser(user)"
+                      >
+                          <i class="fa fa-edit"></i>
+                        </button>
+                      </div>
+                    </td>              
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<nav *ngIf="totalPages > 1" class="mt-3">
+  <ul class="pagination justify-content-center pagination-sm">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button class="page-link" (click)="goToPage(currentPage - 1)">Previous</button>
+    </li>
+
+    <li
+      class="page-item"
+      *ngFor="let page of [].constructor(totalPages); let i = index"
+      [class.active]="currentPage === i + 1"
+    >
+      <button class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</button>
+    </li>
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button class="page-link" (click)="goToPage(currentPage + 1)">Next</button>
+    </li>
+  </ul>
+</nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add New User Modal -->
+<div
+  class="modal fade"
+  id="addRowModal"
+  tabindex="-1"
+  role="dialog"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <form [formGroup]="userForm" (ngSubmit)="addNewUser()">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">
+            <span class="fw-mediumbold">New</span>
+            <span class="fw-light">User</span>
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <h2 style="color:red">{{message}}</h2>
+          <p class="small">
+            Create a new user using this form. Make sure you fill all required fields.
+          </p>
+
+          <div class="row">
+            <!-- First Name -->
+            <div class="col-sm-6">
+              <div class="form-group form-group-default">
+                <label for="firstname">First Name</label>
+                <input
+                  id="firstname"
+                  type="text"
+                  class="form-control"
+                  formControlName="firstname"
+                />
+                <div
+                  *ngIf="userForm.get('firstname')?.invalid && userForm.get('firstname')?.touched"
+                  class="text-danger"
+                >
+                  First Name is required (min 3 characters)
+                </div>
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="col-sm-6">
+              <div class="form-group form-group-default">
+                <label for="lastname">Last Name</label>
+                <input
+                  id="lastname"
+                  type="text"
+                  class="form-control"
+                  formControlName="lastname"
+                />
+                <div
+                  *ngIf="userForm.get('lastname')?.invalid && userForm.get('lastname')?.touched"
+                  class="text-danger"
+                >
+                  Last Name is required (min 3 characters)
+                </div>
+              </div>
+            </div>
+
+          <!-- Role -->
+<div class="col-md-6">
+  <div class="form-group form-group-default">
+    <label for="role">Select Role</label>
+    <select
+      class="form-control"
+      id="role"
+      formControlName="roles"
+      #roleSelect
+      (change)="onAddUserRoleChange(roleSelect.value)"
+    >
+      <option value="">-- Select role --</option>
+      <option *ngFor="let role of rolesOptions" [value]="role">{{ role }}</option>
+    </select>
+  </div>
+</div>
+
+            <!-- Area -->
+            <div class="col-md-6">
+              <div class="form-group form-group-default">
+                <label for="area">Select Area</label>
+                <select
+                  class="form-control"
+                  id="area"
+                  formControlName="areaId"
+                  [disabled]="isAreaLoading || areaOptions.length === 0"
+                >
+                  <option value="" disabled>
+                    {{ isAreaLoading
+                        ? 'Loading areas...'
+                        : (areaOptions.length === 0 ? 'No areas available' : '-- Select Area --') }}
+                  </option>
+                  <option
+                    *ngFor="let area of areaOptions"
+                    [value]="area.id ? area.id.toString() : ''"
+                  >
+                    {{ area.name || area.village_name || area.zone_name || area.district_name || area.halka_name }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="isAreaLoading"
+                  class="spinner-border text-primary mt-2"
+                  role="status"
+                  style="width: 1.5rem; height: 1.5rem;"
+                >
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="col-md-6">
+              <div class="form-group form-group-default">
+                <label for="mobile">Mobile No.</label>
+                <input
+                  id="mobile"
+                  type="text"
+                  class="form-control"
+                  formControlName="mobile"
+                />
+                <div
+                  *ngIf="userForm.get('mobile')?.invalid && userForm.get('mobile')?.touched"
+                  class="text-danger"
+                >
+                  Mobile No. is required (10 digits)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-0">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="userForm.invalid || isAddingNew"
+          >
+            {{ isAddingNew ? 'Adding...' : 'Add' }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger"
+            data-bs-dismiss="modal"
+            id="clodeAddUserModalBtn"
+          >
+            Close
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="editRowModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <form [formGroup]="editUserForm" (ngSubmit)="editUser()">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">
+            <span class="fw-mediumbold">Edit</span>
+            <span class="fw-light">User</span>
+          </h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <h2 style="color:red">{{message}}</h2>
+
+          <div class="row">
+            <!-- First Name -->
+            <div class="col-sm-6">
+              <div class="form-group form-group-default">
+                <label for="firstname">First Name</label>
+                <input id="firstname" type="text" class="form-control" formControlName="firstname"/>
+                <div *ngIf="editUserForm.get('firstname')?.touched && editUserForm.get('firstname')?.invalid" class="text-danger">
+                  <div *ngIf="editUserForm.get('firstname')?.errors?.['required']">First Name is required</div>
+                  <div *ngIf="editUserForm.get('firstname')?.errors?.['minlength']">First Name must be at least 3 characters</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="col-sm-6">
+              <div class="form-group form-group-default">
+                <label for="lastname">Last Name</label>
+                <input id="lastname" type="text" class="form-control" formControlName="lastname"/>
+                <div *ngIf="editUserForm.get('lastname')?.touched && editUserForm.get('lastname')?.invalid" class="text-danger">
+                  <div *ngIf="editUserForm.get('lastname')?.errors?.['required']">Last Name is required</div>
+                  <div *ngIf="editUserForm.get('lastname')?.errors?.['minlength']">Last Name must be at least 3 characters</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role -->
+            <div class="col-md-6">
+              <div class="form-group form-group-default">
+                <label for="role">Select Role</label>
+                <select
+                  class="form-control"
+                  id="role"
+                  formControlName="role"
+                  (change)="onrolesChange({roles: editUserForm.get('role')?.value, labels: selectedUser.labels})"
+                >
+                  <option value="">-- Select role --</option>
+                  <option *ngFor="let role of rolesOptions" [value]="role">{{ role }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Area -->
+            <div class="col-md-6">
+              <div class="form-group form-group-default">
+                <label for="area">Select Area</label>
+                <select
+                  class="form-control"
+                  id="area"
+                  formControlName="areaId"
+                  [disabled]="isAreaLoading || areaOptions.length === 0"
+                >
+                  <option value="" disabled>
+                    {{ isAreaLoading ? 'Loading areas...' : (areaOptions.length === 0 ? 'No areas available' : '-- Select Area --') }}
+                  </option>
+                <option *ngFor="let area of areaOptions" [value]="area.id ? area.id.toString() : ''">
+                {{ area.name || area.village_name || area.zone_name || area.district_name || area.halka_name }}
+              </option>
+
+                </select>
+
+                <div *ngIf="isAreaLoading" class="spinner-border text-primary mt-2" role="status" style="width:1.5rem; height:1.5rem;">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="col-md-6">
+              <div class="form-group form-group-default">
+                <label for="mobile">Mobile No.</label>
+                <input id="mobile" type="text" class="form-control" formControlName="mobile"/>
+                <div *ngIf="editUserForm.get('mobile')?.touched && editUserForm.get('mobile')?.invalid" class="text-danger">
+                  <div *ngIf="editUserForm.get('mobile')?.errors?.['required']">Mobile No. is required</div>
+                  <div *ngIf="editUserForm.get('mobile')?.errors?.['pattern']">Enter a valid 10-digit number</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer border-0">
+          <button type="submit" class="btn btn-primary" [disabled]="editUserForm.invalid || isEditing">Update</button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal" id="clodeEditUserModalBtn">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

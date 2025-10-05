@@ -1,0 +1,152 @@
+<div class="area-response-container" *ngIf="statCardRes">
+  <div class="row">
+    <!-- Zone Name or Count -->
+    <div class="col-sm-6 col-md-3" *ngIf="statCardRes.zone_name || statCardRes.total_zones">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-primary bubble-shadow-small">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">
+                  {{ statCardRes.zone_name ? 'Zone' : 'Total Zones' }}
+                </p>
+                <h4 class="card-title">
+                  {{ statCardRes.zone_name || statCardRes.total_zones }}
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- District Name or Count -->
+    <div class="col-sm-6 col-md-3" *ngIf="statCardRes.district_name || statCardRes.total_districts">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-success bubble-shadow-small">
+                <i class="fas fa-id-card"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">
+                  {{ statCardRes.district_name ? 'District' : 'Total Districts' }}
+                </p>
+                <h4 class="card-title">
+                  {{ statCardRes.district_name || statCardRes.total_districts }}
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Halka Name or Count -->
+    <div class="col-sm-6 col-md-3" *ngIf="statCardRes.halka_name || statCardRes.total_halkas">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-info bubble-shadow-small">
+                <i class="fas fa-user-check"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">
+                  {{ statCardRes.halka_name ? 'Halka' : 'Total Halkas' }}
+                </p>
+                <h4 class="card-title">
+                  {{ statCardRes.halka_name || statCardRes.total_halkas }}
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Village Name or Count -->
+    <div class="col-sm-6 col-md-3" *ngIf="statCardRes.village_name || statCardRes.total_villages">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-warning bubble-shadow-small">
+                <i class="fas fa-home"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">
+                  {{ statCardRes.village_name ? 'Village' : 'Total Villages' }}
+                </p>
+                <h4 class="card-title">
+                  {{ statCardRes.village_name || statCardRes.total_villages }}
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <h2>Area Response Info</h2>
+<div class="stat-box">
+  <strong>Total Responses:</strong> {{ totalResponseCount }}
+</div>
+
+
+
+
+  <!-- User Info Card -->
+  <!-- <div class="info-card">
+    <p><strong>User ID:</strong> {{ userId || 'Not logged in' }}</p>
+    <p><strong>Label Type:</strong> {{ labeltype || 'N/A' }}</p>
+    <p><strong>Label ID:</strong> {{ labelid || 'N/A' }}</p>
+  </div> -->
+
+  <!-- Data Table -->
+  <div *ngIf="totalResponseData.length > 0; else noData">
+    <table class="response-table">
+      <thead>
+        <tr>
+          <th>Sr. No</th>
+          <th>Zone Name</th>
+          <th>District</th>
+          <th>Halka</th>
+          <th>Village</th>
+          <th>Total</th>
+          <th>Label Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of totalResponseData; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.zone_name }}</td>
+          <td>{{ item.district_name }}</td>
+          <td>{{ item.halka_name }}</td>
+          <td>{{ item.village_name }}</td>
+          <td>{{ item.total }}</td>
+          <td>{{ item.labeltype }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Fallback When No Data -->
+  <ng-template #noData>
+    <p>No response data found.</p>
+  </ng-template>
+</div>

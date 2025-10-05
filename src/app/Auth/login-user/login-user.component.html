@@ -1,0 +1,88 @@
+<div class="vh-100 login-outer">
+    <div class="row vh-100 align-items-center">
+      <div class="col-md-6">
+        <div class="login-image">
+          <img src="../../../assets/images/login-img.png" class="img-fluid" />
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="card col-sm-8">
+          <div class="card-body">
+            <h2 class="card-title text-center mb-4">Login</h2>
+  
+            <form *ngIf="!next" (ngSubmit)="onSubmit()">
+              <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile No</label>
+               <!-- <input
+                  type="number"
+                  class="form-control"
+                  id="mobile"
+                  [(ngModel)]="mobile"
+                  name="mobile"
+                  placeholder="Enter your Mobile"
+                  required
+                />-->
+                <input
+    type="text"
+    class="form-control"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    [(ngModel)]="mobile"
+    name="mobile"
+    placeholder="Enter your Mobile"
+    required
+  />
+              </div>
+              
+  
+              
+  
+              <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span *ngIf="!isLoading">Login</span>
+              </button>
+            </form>
+  
+            <!-- Step 2: OTP Input & Resend -->
+            <form *ngIf="next" (ngSubmit)="onSubmitOtp()">
+              <div class="mb-3">
+                <label for="otp" class="form-label">OTP</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="otp"
+                  [(ngModel)]="otp"
+                  name="otp"
+                  placeholder="Enter 6-digit OTP"
+                  [disabled]="otpDisabled"
+                  required
+                />
+                <div class="mt-2">
+                  Time left = <span id="timer" class="fw-bold text-danger"></span>
+                </div>
+              </div>
+  
+          
+              <div class="mb-3" *ngIf="!otpDisabled">
+                <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  <span *ngIf="!isLoading">Submit OTP</span>
+                </button>
+              </div>
+  
+              <div *ngIf="showResendButton" class="mb-3">
+                <button type="button" class="btn btn-secondary w-100" (click)="resendOtp()" [disabled]="isLoading">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  <span *ngIf="!isLoading">Resend OTP</span>
+                </button>
+              </div>
+  
+            </form>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

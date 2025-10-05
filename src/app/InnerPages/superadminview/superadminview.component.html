@@ -1,0 +1,183 @@
+<div class="container">
+
+
+  <div class="row" *ngIf="totals">
+
+         <!-- Stat card 1 -->
+      <div class="col-sm-6 col-md-3">
+        <div class="card card-stats card-round">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-icon">
+                <div class="icon-big text-center icon-primary bubble-shadow-small">
+                  <i class="fas fa-users"></i>
+                </div>
+              </div>
+              <div class="col col-stats ms-3 ms-sm-0">
+                <div class="numbers">
+                  <p class="card-category">Zone</p>
+                  <h4 class="card-title">{{totals.total_zones}}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat card 2 -->
+      <div class="col-sm-6 col-md-3">
+        <div class="card card-stats card-round">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-icon">
+                <div class="icon-big text-center icon-success bubble-shadow-small">
+                  <i class="fas fa-id-card"></i>
+                </div>
+              </div>
+              <div class="col col-stats ms-3 ms-sm-0">
+                <div class="numbers">
+                  <p class="card-category">District</p>
+                  <h4 class="card-title">{{totals.total_districts}}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat card 3: Halkas -->
+      <div class="col-sm-6 col-md-3">
+        <div class="card card-stats card-round">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-icon">
+                <div class="icon-big text-center icon-info bubble-shadow-small">
+                  <i class="fas fa-user-check"></i>
+                </div>
+              </div>
+              <div class="col col-stats ms-3 ms-sm-0">
+                <div class="numbers">
+                  <p class="card-category">Halkas</p>
+                  <h4 class="card-title">{{totals.total_halkas }}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat card 4: Villages -->
+      <div class="col-sm-6 col-md-3">
+        <div class="card card-stats card-round">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-icon">
+                <div class="icon-big text-center icon-info bubble-shadow-small">
+                  <i class="fas fa-user-check"></i>
+                </div>
+              </div>
+              <div class="col col-stats ms-3 ms-sm-0">
+                <div class="numbers">
+                  <div class="card-category">Villages</div>
+                  <h4 class="card-title">{{totals.total_villages}}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        <!-- Stat card 4: Villages -->
+      <div class="col-sm-6 col-md-3">
+        <div class="card card-stats card-round">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-icon">
+                <div class="icon-big text-center icon-info bubble-shadow-small">
+                  <i class="fas fa-user-check"></i>
+                </div>
+              </div>
+              <div class="col col-stats ms-3 ms-sm-0">
+                <div class="numbers">
+                  <div class="card-category">Total Submissions</div>
+                  <h4 class="card-title">{{totals.total_submissions}}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- Filter + Table -->
+<div class="submissions-section" *ngIf="filteredSubmissions.length > 0">
+  <h2>Submission Breakdown</h2>
+
+  <!-- Filter dropdown -->
+ <div class="mb-3">
+  <label for="levelFilter">Filter by Level:</label>
+  <select id="levelFilter" [(ngModel)]="selectedLevel" (change)="applyFilter()" class="form-control w-auto d-inline-block ms-2">
+    <option value="Zone">Zone</option>
+    <option value="District">District</option>
+    <option value="Halka">Halka</option>
+    <option value="Village">Village</option>
+  </select>
+</div>
+
+<!-- Dynamic Table -->
+<table class="table table-bordered">
+  <thead class="table-light">
+    <tr>
+      <th *ngIf="selectedLevel === 'Zone'">Zone</th>
+
+      <th *ngIf="selectedLevel === 'District'">Zone</th>
+      <th *ngIf="selectedLevel === 'District'">District</th>
+
+      <th *ngIf="selectedLevel === 'Halka'">Zone</th>
+      <th *ngIf="selectedLevel === 'Halka'">District</th>
+      <th *ngIf="selectedLevel === 'Halka'">Halka</th>
+
+      <th *ngIf="selectedLevel === 'Village'">Zone</th>
+      <th *ngIf="selectedLevel === 'Village'">District</th>
+      <th *ngIf="selectedLevel === 'Village'">Halka</th>
+      <th *ngIf="selectedLevel === 'Village'">Village</th>
+
+      <th>Total Submissions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let sub of paginatedSubmissions()">
+      <td *ngIf="selectedLevel === 'Zone'">{{ sub.zone }}</td>
+
+      <td *ngIf="selectedLevel === 'District'">{{ sub.zone }}</td>
+      <td *ngIf="selectedLevel === 'District'">{{ sub.district }}</td>
+
+      <td *ngIf="selectedLevel === 'Halka'">{{ sub.zone }}</td>
+      <td *ngIf="selectedLevel === 'Halka'">{{ sub.district }}</td>
+      <td *ngIf="selectedLevel === 'Halka'">{{ sub.halka }}</td>
+
+      <td *ngIf="selectedLevel === 'Village'">{{ sub.zone }}</td>
+      <td *ngIf="selectedLevel === 'Village'">{{ sub.district }}</td>
+      <td *ngIf="selectedLevel === 'Village'">{{ sub.halka }}</td>
+      <td *ngIf="selectedLevel === 'Village'">{{ sub.village }}</td>
+
+      <td>{{ sub.total_submissions }}</td>
+    </tr>
+  </tbody>
+</table>
+<nav *ngIf="totalPages > 1" class="mt-3">
+  <ul class="pagination">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <a class="page-link" (click)="goToPage(currentPage - 1)">Previous</a>
+    </li>
+
+    <li 
+      class="page-item" 
+      *ngFor="let page of [].constructor(totalPages); let i = index"
+      [class.active]="currentPage === i + 1">
+      <a class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+    </li>
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <a class="page-link" (click)="goToPage(currentPage + 1)">Next</a>
+    </li>
+  </ul>
+</nav>

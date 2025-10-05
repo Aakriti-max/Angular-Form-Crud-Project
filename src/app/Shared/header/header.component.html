@@ -1,0 +1,94 @@
+<div>
+  <div class="side-menue">
+    <app-side-bar *ngIf="isLoggedIn"></app-side-bar>
+  </div>
+  <div class="main-header">
+    <div class="main-header-logo">
+      <!-- Logo Header -->
+      <div class="logo-header" data-background-color="dark">
+        <a href="index.html" class="logo">
+          <img src="../assets/public/assets/img/kaiadmin/logo_light.svg" alt="navbar brand" class="navbar-brand"
+            height="20" />
+        </a>
+        <div class="nav-toggle">
+          <button class="btn btn-toggle toggle-sidebar">
+            <i class="gg-menu-right"></i>
+          </button>
+          <button class="btn btn-toggle sidenav-toggler">
+            <i class="gg-menu-left"></i>
+          </button>
+        </div>
+        <button class="topbar-toggler more">
+          <i class="gg-more-vertical-alt"></i>
+        </button>
+      </div>
+      <!-- End Logo Header -->
+    </div>
+    <!-- Navbar Header -->
+    <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+      <div class="container-fluid">
+
+
+        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+          <li class="nav-item topbar-user dropdown hidden-caret">
+            <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" aria-expanded="false" href="#"
+              id="subMenuId1" (click)="toggleSubMenu()">
+
+              <span class="profile-username">
+                <span class="op-7">Hi,</span>
+                <span class="fw-bold">{{ userName }}</span>
+
+              </span>
+
+            </a>
+            <ul class="dropdown-menu dropdown-user animated fadeIn" id="subMenuId2">
+              <div class="dropdown-user-scroll scrollbar-outer">
+                <li>
+                  <!-- ak -->
+                  <div class="user-box">
+                    <div class="u-text">
+                      <h4 style="cursor: pointer;">{{ userName }}</h4>
+
+                      <!-- <button
+                      class="btn btn-xs btn-secondary btn-sm"
+                      (click)="navigateToProfile()"
+                    >
+                      View Profile
+                    </button> -->
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="dropdown-divider"></div>
+                  <!-- <a class="dropdown-item" (click)="navigateToProfile()">My Profile</a>
+                   <a class="dropdown-item" (click)="navigateTochangepassword()">Change Password</a> -->
+                  <a href="javascript:void(0)" class="dropdown-item" (click)="logoutConfirmation()">Logout</a>
+
+
+                </li>
+              </div>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- End Navbar -->
+  </div>
+</div>
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Are you sure?</h4>
+        <button type="button" class="close" data-dismiss="modal" (click)="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to exit from dashboard?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="closeModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="logoutConfirmed()">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,194 @@
+<div class="container">
+  <div class="page-inner">
+    <div class="page-header">
+      <h3 class="fw-bold mb-3">Add Area</h3>
+    </div>
+
+    <form [formGroup]="zoneForm" (ngSubmit)="onSubmit()">
+      <div class="card">
+        <div class="card-body">
+          <!-- Select Area Type -->
+          <div class="mb-4 row">
+            <label for="area_type" class="form-label col-md-2">Select Type:</label>
+            <div class="col-md-6">
+              <select
+                id="area_type"
+                class="form-select"
+                formControlName="area_type"
+                (change)="handleSelectChange($event)"
+                required
+              >
+                <option value="">Select Area Type</option>
+                <option value="village">Village</option>
+                <option value="halka">Halka</option>
+                <option value="district">District</option>
+                <option value="zone">Zone</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Village Form -->
+          <div *ngIf="selectedType === 'village'">
+            <div class="mb-4 row">
+              <label for="halka_id" class="form-label col-md-2">Select Halka:</label>
+              <div class="col-md-6">
+                <select formControlName="halka_id" class="form-control">
+                <option value="">-- Select Halka --</option>
+                <option *ngFor="let halka of halkaList" [value]="halka.id">
+                  {{ halka.halka_name }}
+                </option>
+              </select>
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="village_name" class="form-label col-md-2">Village Name:</label>
+              <div class="col-md-6">
+                <input
+                  id="village_name"
+                  type="text"
+                  class="form-control"
+                  formControlName="village_name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="village_code" class="form-label col-md-2">Village Code:</label>
+              <div class="col-md-6">
+                <input
+                  id="village_code"
+                  type="text"
+                  class="form-control"
+                  formControlName="village_code"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Halka Form ------------------------------------------------------------------>
+          <div *ngIf="selectedType === 'halka'">
+            <div class="mb-4 row">
+              <label for="district_id" class="form-label col-md-2">Select District:</label>
+              <div class="col-md-6">
+              <select formControlName="district_id" class="form-control">
+            <option value="">-- Select District --</option>
+            <option *ngFor="let district of districtList" [value]="district.id">
+              {{ district.district_name }}
+            </option>
+          </select>
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="halka_name" class="form-label col-md-2">Halka Name:</label>
+              <div class="col-md-6">
+                <input
+                  id="halka_name"
+                  type="text"
+                  class="form-control"
+                  formControlName="halka_name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="halka_code" class="form-label col-md-2">Halka Code:</label>
+              <div class="col-md-6">
+                <input
+                  id="halka_code"
+                  type="text"
+                  class="form-control"
+                  formControlName="halka_code"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- District Form ------------------------------------------------------------------>
+          <div *ngIf="selectedType === 'district'">
+            <div class="mb-4 row">
+              <label for="zone_id" class="form-label col-md-2">Select Zone:</label>
+              <div class="col-md-6">
+                <select id="zone_id" class="form-select" formControlName="zone_id" required>
+                  <option value="" disabled>Select Zone</option>
+                 <option *ngFor="let zone of zoneList" [value]="zone.id">
+                    {{ zone.zone_name }} </option>
+
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="district_name" class="form-label col-md-2">District Name:</label>
+              <div class="col-md-6">
+                <input
+                  id="district_name"
+                  type="text"
+                  class="form-control"
+                  formControlName="district_name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="district_code" class="form-label col-md-2">District Code:</label>
+              <div class="col-md-6">
+                <input
+                  id="district_code"
+                  type="text"
+                  class="form-control"
+                  formControlName="district_code"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Zone Form ------------------------------------------------------------------>
+          <div *ngIf="selectedType === 'zone'">
+            <div class="mb-4 row">
+              <label for="zone_name" class="form-label col-md-2">Zone Name:</label>
+              <div class="col-md-6">
+                <input
+                  id="zone_name"
+                  type="text"
+                  class="form-control"
+                  formControlName="zone_name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-4 row">
+              <label for="zone_code" class="form-label col-md-2">Zone Code:</label>
+              <div class="col-md-6">
+                <input
+                  id="zone_code"
+                  type="text"
+                  class="form-control"
+                  formControlName="zone_code"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="row">
+            <div class="col-md-6 offset-md-2">
+              <button type="submit" class="btn btn-primary w-100" [disabled]="zoneForm.invalid">
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+.custom-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.custom-pagination li button {
+  border: none;
+  background-color: #e5e5e5;
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 40px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.custom-pagination li button.active {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.custom-pagination li button:disabled {
+  background-color: #d3d3d3;
+  color: #888;
+  cursor: not-allowed;
+}
+.form-label {
+  font-size: 0.9rem;
+}
+
+input::placeholder {
+  font-size: 0.85rem;
+  color: #888;
+  
+}
+
+select.form-select-sm {
+  font-size: 0.9rem;
+}
+
+button.btn-sm {
+  font-size: 0.85rem;
+  border-radius: 6px;
+}

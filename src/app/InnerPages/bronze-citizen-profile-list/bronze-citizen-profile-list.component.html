@@ -1,0 +1,62 @@
+<form (ngSubmit)="submitForm()" #youthForm="ngForm">
+  <div *ngFor="let question of questions; let i = index" class="question-block">
+    <h4 class="punjabi">{{ question.question_number }}.{{ question.question_text_punjabi }}</h4>
+    <h5>{{ question.question_text_english }}</h5>
+
+    <div *ngFor="let entry of question.entries; let j = index" class="entry-group">
+      <input
+        type="text"
+        [(ngModel)]="entry.name"
+        name="name_{{ i }}_{{ j }}"
+        placeholder="Name"
+        required
+      />
+      <div class="error" *ngIf="youthForm.submitted && !isValidName(entry.name)">
+        Name must contain only letters.
+      </div>
+
+      <input
+        type="text"
+        [(ngModel)]="entry.age"
+        name="age_{{ i }}_{{ j }}"
+        placeholder="Age"
+        required
+      />
+      <div class="error" *ngIf="youthForm.submitted && !isValidAge(entry.age)">
+        Age must be 1 or 2 digit number.
+      </div>
+
+      <input
+        type="text"
+        [(ngModel)]="entry.phone"
+        name="phone_{{ i }}_{{ j }}"
+        placeholder="Phone Number"
+        required
+        (keyup)="checkPhoneExists(entry)"
+      />
+      <div class="error" *ngIf="youthForm.submitted && !isValidPhone(entry.phone)">
+        Phone number must be exactly 10 digits.
+      </div>
+      <div class="error" *ngIf="youthForm.submitted && isDuplicatePhone(i, j, entry.phone)">
+        Duplicate phone number not allowed.
+      </div>
+      <div class="error" *ngIf="entry.phoneExistsError">
+        Phone number {{ entry.phone }} already exists in the database.
+      </div>
+
+      <button
+        type="button"
+        (click)="removeEntry(i, j)"
+        *ngIf="question.entries.length > 2 && j >= 2"
+        class="remove-btn"
+      >
+        Remove
+      </button>
+    </div>
+
+    <button type="button" (click)="addEntry(i)">+ Add More</button>
+    <hr />
+  </div>
+
+  <button type="submit" class="submit-btn">Submit</button>
+</form>

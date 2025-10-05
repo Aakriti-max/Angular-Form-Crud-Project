@@ -1,0 +1,30 @@
+<div class="container mt-5">
+
+<div *ngIf="userDetails">
+  <h2>User Profile</h2>
+  <p><strong>User ID:</strong> {{ userDetails.userid }}</p>
+  <p><strong>Email:</strong> {{ userDetails.email }}</p>
+  <!-- <p><strong>Email Verified:</strong> {{ userDetails.emailverified }}</p> -->
+  <p><strong>Username:</strong> {{ userDetails.username }}</p>
+  <p><strong>First Name:</strong> {{ userDetails.firstname }}</p>
+  <!-- <p><strong>Middle Name:</strong> {{ userDetails.middlename }}</p> -->
+  <p><strong>Last Name:</strong> {{ userDetails.lastname }}</p>
+  <p><strong>Mobile:</strong> {{ userDetails.mobile }}</p>
+  <!-- <p><strong>Alternate Mobile:</strong> {{ userDetails.mobilealternate }}</p>
+  <p><strong>Mobile Verified:</strong> {{ userDetails.mobileverified }}</p> -->
+  <p><strong>Status:</strong> {{ userDetails.status }}</p>
+  <p><strong>Created At:</strong> {{ userDetails.createdat }}</p>
+  <!-- <p><strong>Updated At:</strong> {{ userDetails.updatedat }}</p>
+  <p><strong>Phone OTP:</strong> {{ userDetails.phone_otp }}</p>
+  <p><strong>Phone OTP Expiry Time:</strong> {{ userDetails.phone_otp_expirytime }}</p>
+  <p><strong>Phone Verified:</strong> {{ userDetails.phone_verified }}</p> -->
+</div>
+
+<div *ngIf="!userDetails">
+  <p>Loading user details...</p>
+</div>
+
+<div *ngIf="!user">
+  <p>No user logged in.</p>
+
+</div>

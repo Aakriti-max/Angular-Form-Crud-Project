@@ -1,0 +1,157 @@
+ <!-- Sidebar -->
+ <div *ngIf="isLoggedIn" class="sidebar" data-background-color="dark">
+    <div class="sidebar-logo">
+      <!-- Logo Header -->
+      <div class="logo-header" data-background-color="dark">
+        <!-- <a href="index.html" class="logo">
+          <img
+            src="assets/img/kaiadmin/logo_light.svg"
+            alt="navbar brand"
+            class="navbar-brand"
+            height="20"
+          />
+        </a>-->
+        <a class="citizendashboard" href="javascript:void(0)" *ngIf="citizendashboard()"
+          (click)="goToPage('/dashboard')">Punjab Youth Club Portal</a>
+        <div class="nav-toggle">
+          <!-- <button class="btn btn-toggle toggle-sidebar">
+            <i class="gg-menu-right"></i>
+          </button> -->
+          <button class="btn btn-toggle sidenav-toggler">
+            <i class="gg-menu-left"></i>
+          </button>
+        </div>
+        <button class="topbar-toggler more">
+          <i class="gg-more-vertical-alt"></i>
+        </button>
+      </div>
+      <!-- End Logo Header -->
+    </div>
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+      <div class="sidebar-content">
+        <ul class="nav nav-secondary">
+
+          <li class="nav-section">
+            <span class="sidebar-mini-icon">
+              <i class="fa fa-ellipsis-h"></i>
+            </span>
+            <h4 class="text-section" *ngIf="COMP()">Components</h4>
+          </li>
+
+          <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="USERS()" (click)="toggleMenu('usersbm')">
+              <i class="fas fa-layer-group"></i>
+              <p>Users</p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'usersbm' }" id="usersbm">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/user-list')">
+                    <span class="sub-item">User List</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="SuperAdmin()" (click)="toggleMenu('SuperAdminsbm')">
+              <i class="fas fa-layer-group"></i>
+              <p>Dashboard</p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'SuperAdminsbm' }" id="SuperAdminsbm">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/superadminview')">
+                    <span class="sub-item">Dashboard</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="  usercoordinator()" (click)="toggleMenu('userer')">
+              <i class="far fa-chart-bar"></i>
+              <p> Coordinator </p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'userer' }" id="userer">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/user-coordinator')"><span
+                      class="sub-item">Coordinator</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="  addarea()" (click)="toggleMenu('uswer')">
+              <i class="far fa-chart-bar"></i>
+              <p>Add Area</p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'uswer' }" id="us2rer">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/arealist')"><span class="sub-item">Add area
+                    </span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+         <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="  listing()" (click)="toggleMenu('listing')">
+              <i class="far fa-chart-bar"></i>
+              <p> All Respnoses </p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'listing' }" id="listing">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/listing')"><span
+                      class="sub-item">All Responses</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="Bronzecitizendashboard()" (click)="toggleMenu('CPLSBM')">
+              <i class="far fa-chart-bar"></i>
+              <p> Form </p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'CPLSBM' }" id="CPLSBM">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/bronze-profile-list')"><span
+                      class="sub-item">Form</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="javascript:void(0)" *ngIf="GENAI()" (click)="toggleMenu('GENAISBM')">
+              <i class="far fa-chart-bar"></i>
+              <p>Total Forms Submitted</p>
+              <span class="caret"></span>
+            </a>
+            <div class="collapse" [ngClass]="{ 'show': activeMenu === 'GENAISBM' }" id="GENAISBM">
+              <ul class="nav nav-collapse">
+                <li>
+                  <a href="javascript:void(0)" (click)="goToPage('main/arearesponse')"><span class="sub-item">Total forms
+                      submitted</span></a>
+                </li>
+        
+              </ul>
+            </div>
+          </li>
+
+
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- End Sidebar -->
